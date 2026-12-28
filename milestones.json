@@ -1,0 +1,111 @@
+{
+  "task_id": "17117",
+  "title": "物流调度服务多轮需求演进：版本化迁移、重量上限调整兼容旧单、分区分级 SLA、超时改派与容量护栏",
+  "estimate_hours": 18,
+  "milestones": [
+    {
+      "id": "M1",
+      "name": "环境与迁移骨架",
+      "depends_on": [],
+      "checkpoint": "Python ≥ 3.12、SQLite ≥ 3.35、关键文件齐全；task.yaml / instruction.md / validate_structure.py 通过；v1 建 4 表 + 1 索引、列序正确；公共常量与 15 个异常层次齐全",
+      "check": "python3 environment/check_env.py && python3 scripts/validate_structure.py",
+      "est_minutes": 90
+    },
+    {
+      "id": "M2",
+      "name": "v1→v4 迁移与旧单兼容回填",
+      "depends_on": [
+        "M1"
+      ],
+      "checkpoint": "init_db/migrate 幂等、逐版本列序与旗标、applied_at、MigrationRegression/UnknownVersion、按版本原子回滚；v1 重单迁移后仍可读且 priority=NORMAL、sla_deadline=created_at+7200；v4 旧骑手 capacity 回填 3",
+      "check": "python3 -m pytest tests/test_outputs.py -k 'migrate or backfill or init_db or v1_schema or schema_version' -q",
+      "est_minutes": 90
+    },
+    {
+      "id": "M3",
+      "name": "分区域校验、重量上限与优先级 SLA",
+      "depends_on": [
+        "M2"
+      ],
+      "checkpoint": "v1 不校验区域而 v2 抛 ZoneMismatch；20.0/30.0 等号边界与 NaN/Inf/bool/空白 ID 拒绝；VIP/HIGH/NORMAL 的 sla_deadline；签收等号不算超时；bool/NaN 守卫与判断优先级",
+      "check": "python3 -m pytest tests/test_outputs.py -k 'zone or weight or priority or sla or courier or create_order_validation or mark_delivered' -q",
+      "est_minutes": 90
+    },
+    {
+      "id": "M4",
+      "name": "超时改派、事件记录与写入回滚",
+      "depends_on": [
+        "M2"
+      ],
+      "checkpoint": "schema<3 抛 FeatureUnavailable；v3 无 capacity 列也能改派；now==sla_deadline 不改派；按 (load, courier_id) 选择且排除当前骑手；容量满跳过；无骑手记 REASSIGN_NONE；整批 SAVEPOINT 回滚；历史顺序",
+      "check": "python3 -m pytest tests/test_outputs.py -k 'reassign or overdue or history or rollback' -q",
+      "est_minutes": 120
+    },
+    {
+      "id": "M5",
+      "name": "容量护栏、兼容报告与确定性列表",
+      "depends_on": [
+        "M3",
+        "M4"
+      ],
+      "checkpoint": "v4 capacity=1 第二次派单 CourierOverload、IN_TRANSIT 计入负载、签收释放容量、扩容后可派；compat_report flags 键序；list_orders/list_couriers/list_dispatch_log 的 ORDER BY 与过滤校验",
+      "check": "python3 -m pytest tests/test_outputs.py -k 'capacity or overload or compat or list_' -q",
+      "est_minutes": 120
+    },
+    {
+      "id": "M6",
+      "name": "判分测试、变异、审计与文档",
+      "depends_on": [
+        "M3",
+        "M5"
+      ],
+      "checkpoint": "空提交失败、参考解全量通过、变异 ≥15 个全部被杀（kill_rate 1.0）、ruff/mypy 0、模型试做与反作弊审计 completed/passed、遥测 6/6",
+      "check": "sh scripts/run.sh",
+      "est_minutes": 150
+    }
+  ],
+  "edges": [
+    {
+      "from": "M1",
+      "to": "M2"
+    },
+    {
+      "from": "M2",
+      "to": "M3"
+    },
+    {
+      "from": "M2",
+      "to": "M4"
+    },
+    {
+      "from": "M3",
+      "to": "M5"
+    },
+    {
+      "from": "M4",
+      "to": "M5"
+    },
+    {
+      "from": "M3",
+      "to": "M6"
+    },
+    {
+      "from": "M5",
+      "to": "M6"
+    }
+  ],
+  "telemetry": {
+    "fields": [
+      "milestone_id",
+      "timestamp",
+      "started_at",
+      "finished_at",
+      "wait_ms",
+      "tokens_in",
+      "tokens_out",
+      "agent_turns"
+    ],
+    "log_path": "docs/run-telemetry.jsonl",
+    "note": "每个里程碑记录开始/结束时间戳、等待时长(wait_ms)与 token 用量；缺失任一字段检查点判失败。"
+  }
+}

@@ -1,0 +1,26 @@
+id: 17117
+name: "物流调度服务多轮需求演进：版本化迁移、重量上限调整兼容旧单、分区分级 SLA、超时改派与容量护栏"
+version: "1.0"
+format: harbor
+difficulty: expert
+task_type: "多轮需求演进的持续维护"
+domain: "物流调度"
+horizon: ultra-long-horizon
+estimated_hours: 18
+timeout_hours: 72
+language: zh-CN
+runtime:
+  python: "3.12"
+  database: sqlite
+  network: none
+  packages: [pytest, ruff, mypy, PyYAML]
+instruction: instruction.md
+milestones: milestones.json
+solution: solution/solve.sh
+tests: tests/test_outputs.py
+entrypoint: scripts/run.sh
+grading:
+  reference_must_pass: true
+  empty_must_fail: true
+  min_kill_rate: 1.0
+tags: [harbor, multi-round-maintenance, logistics-dispatch, ultra-long-horizon, verification]

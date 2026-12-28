@@ -1,0 +1,864 @@
+{
+  "task_id": "17117",
+  "python": "3.12.16",
+  "mutants": 75,
+  "killed": 75,
+  "invalid": [],
+  "kill_rate": 1.0,
+  "results": [
+    {
+      "label": "max_weight_v1_lowered",
+      "description": "v1 weight ceiling lowered from 30.0 to 29.0",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_public_constants_and_exception_hierarchy",
+        "test_v1_weight_limit_and_v2_legacy_backfill"
+      ]
+    },
+    {
+      "label": "max_weight_v2_raised",
+      "description": "v2 weight ceiling raised from 20.0 to 20.5",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_public_constants_and_exception_hierarchy",
+        "test_v1_weight_limit_and_v2_legacy_backfill",
+        "test_create_order_validation_errors"
+      ]
+    },
+    {
+      "label": "default_capacity_changed",
+      "description": "default capacity changed from 3 to 2",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_public_constants_and_exception_hierarchy",
+        "test_init_db_idempotent_and_full_schema",
+        "test_courier_validation_and_capacity_bounds"
+      ]
+    },
+    {
+      "label": "max_capacity_raised",
+      "description": "capacity ceiling raised from 10 to 11",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_public_constants_and_exception_hierarchy",
+        "test_courier_validation_and_capacity_bounds",
+        "test_set_courier_active_and_set_capacity_validation"
+      ]
+    },
+    {
+      "label": "sla_vip_wrong",
+      "description": "VIP SLA 600s changed to 300s",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_public_constants_and_exception_hierarchy",
+        "test_priority_sla_values",
+        "test_reassign_overdue_equal_not_overdue",
+        "test_reassign_overdue_inactive_current_courier_and_upgrade_rounds"
+      ]
+    },
+    {
+      "label": "sla_high_wrong",
+      "description": "HIGH SLA 1800s changed to 3600s",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_public_constants_and_exception_hierarchy",
+        "test_priority_sla_values",
+        "test_reassign_overdue_order_and_excludes_current",
+        "test_end_to_end_four_rounds_lifecycle"
+      ]
+    },
+    {
+      "label": "backfill_sla_wrong",
+      "description": "v2 backfill SLA 7200s changed to 3600s",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_public_constants_and_exception_hierarchy",
+        "test_migrate_atomic_step_rollback",
+        "test_v1_weight_limit_and_v2_legacy_backfill",
+        "test_end_to_end_four_rounds_lifecycle"
+      ]
+    },
+    {
+      "label": "migration_regression_allowed",
+      "description": "migrate() no longer rejects target < current",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_migrate_regression_and_unknown_version"
+      ]
+    },
+    {
+      "label": "target_bool_accepted",
+      "description": "migrate() accepts bool target (True == 1)",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_migrate_regression_and_unknown_version"
+      ]
+    },
+    {
+      "label": "unknown_current_not_checked",
+      "description": "migrate() skips the unknown-current-version guard",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_migrate_argument_validation_and_unknown_current"
+      ]
+    },
+    {
+      "label": "migrate_applied_at_zero",
+      "description": "schema_migrations.applied_at stored as 0.0 instead of now",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_init_db_idempotent_and_full_schema",
+        "test_migrate_applied_at_versions_and_noop"
+      ]
+    },
+    {
+      "label": "v2_backfill_skipped",
+      "description": "v2 legacy backfill updates no rows",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_migrate_atomic_step_rollback",
+        "test_v1_weight_limit_and_v2_legacy_backfill",
+        "test_end_to_end_four_rounds_lifecycle"
+      ]
+    },
+    {
+      "label": "v2_flag_renamed",
+      "description": "v2 writes zone_strict_v2 instead of zone_strict",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_migrate_stepwise_schema_columns_and_flags",
+        "test_compat_report_and_flag_order"
+      ]
+    },
+    {
+      "label": "v3_flag_missing",
+      "description": "v3 does not write the sla_auto_reassign flag",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_migrate_stepwise_schema_columns_and_flags",
+        "test_compat_report_and_flag_order"
+      ]
+    },
+    {
+      "label": "v4_flag_missing",
+      "description": "v4 does not write the capacity_guard flag",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_migrate_stepwise_schema_columns_and_flags",
+        "test_compat_report_and_flag_order"
+      ]
+    },
+    {
+      "label": "v4_capacity_default_changed",
+      "description": "v4 capacity column default changed from 3 to 2",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_v4_migration_backfills_capacity_default",
+        "test_reassign_overdue_inactive_current_courier_and_upgrade_rounds"
+      ]
+    },
+    {
+      "label": "init_db_returns_v3",
+      "description": "init_db() migrates only to v3",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_init_db_idempotent_and_full_schema"
+      ]
+    },
+    {
+      "label": "migrate_step_rollback_removed",
+      "description": "migrate() releases a failed step without rolling back",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_migrate_atomic_step_rollback"
+      ]
+    },
+    {
+      "label": "bool_weight_accepted",
+      "description": "_require_weight accepts bool",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_create_order_validation_errors"
+      ]
+    },
+    {
+      "label": "nan_weight_accepted",
+      "description": "_require_weight accepts NaN",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_create_order_validation_errors"
+      ]
+    },
+    {
+      "label": "weight_limit_inclusive",
+      "description": "weight == limit rejected (must be allowed)",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_v1_weight_limit_and_v2_legacy_backfill",
+        "test_create_order_detail_and_float_weight"
+      ]
+    },
+    {
+      "label": "bool_number_accepted",
+      "description": "_require_number accepts bool",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_migrate_argument_validation_and_unknown_current",
+        "test_create_order_validation_errors"
+      ]
+    },
+    {
+      "label": "nan_number_accepted",
+      "description": "_require_number accepts NaN/Inf",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_migrate_argument_validation_and_unknown_current",
+        "test_create_order_validation_errors",
+        "test_assign_error_precedence",
+        "test_mark_delivered_late_boundary",
+        "test_reassign_requires_v3"
+      ]
+    },
+    {
+      "label": "flag_bool_rejected",
+      "description": "_require_flag rejects True/False instead of mapping to 1/0",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_set_courier_active_and_set_capacity_validation",
+        "test_assign_error_precedence",
+        "test_reassign_overdue_none_available",
+        "test_reassign_overdue_inactive_current_courier_and_upgrade_rounds",
+        "test_list_couriers_order_filters_and_validation"
+      ]
+    },
+    {
+      "label": "flag_allows_2",
+      "description": "_require_flag accepts any int (2, -1)",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_set_courier_active_and_set_capacity_validation",
+        "test_list_couriers_order_filters_and_validation"
+      ]
+    },
+    {
+      "label": "blank_str_allowed",
+      "description": "whitespace-only string accepted as an id",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_create_order_validation_errors",
+        "test_courier_validation_and_capacity_bounds",
+        "test_get_unknown_raises",
+        "test_assign_error_precedence",
+        "test_mark_delivered_late_boundary",
+        "test_order_history_and_unknown_order",
+        "test_list_orders_order_filters_and_validation",
+        "test_list_couriers_order_filters_and_validation"
+      ]
+    },
+    {
+      "label": "priority_case_insensitive",
+      "description": "priority lookup upper-cases the input",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_create_order_validation_errors"
+      ]
+    },
+    {
+      "label": "priority_unhashable_unguarded",
+      "description": "priority list input raises TypeError instead of UnknownPriority",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_create_order_validation_errors"
+      ]
+    },
+    {
+      "label": "create_limit_always_v2",
+      "description": "create_order uses 20kg limit even at v1",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_v1_weight_limit_and_v2_legacy_backfill",
+        "test_end_to_end_four_rounds_lifecycle"
+      ]
+    },
+    {
+      "label": "duplicate_order_check_removed",
+      "description": "DuplicateOrder pre-check removed",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_create_order_validation_errors"
+      ]
+    },
+    {
+      "label": "create_detail_format",
+      "description": "CREATE detail prefix changed from weight= to w=",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_create_order_detail_and_float_weight",
+        "test_assign_state_and_log"
+      ]
+    },
+    {
+      "label": "sla_uses_normal_always",
+      "description": "v2+ sla_deadline always uses NORMAL SLA",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_priority_sla_values",
+        "test_reassign_overdue_equal_not_overdue",
+        "test_reassign_overdue_works_on_v3_without_capacity_column",
+        "test_reassign_overdue_picks_least_loaded_and_tiebreak",
+        "test_reassign_overdue_capacity_skip",
+        "test_reassign_overdue_none_available",
+        "test_reassign_overdue_order_and_excludes_current",
+        "test_reassign_overdue_batch_rollback",
+        "test_reassign_overdue_inactive_current_courier_and_upgrade_rounds",
+        "test_histories_preserve_order_across_multiple_reassigns",
+        "test_dispatch_log_order_filter_and_shape",
+        "test_end_to_end_four_rounds_lifecycle"
+      ]
+    },
+    {
+      "label": "create_round_uses_current",
+      "description": "CREATE log row records CURRENT_VERSION instead of schema version",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_v1_weight_limit_and_v2_legacy_backfill",
+        "test_assign_state_and_log",
+        "test_mark_delivered_v1_always_on_time",
+        "test_reassign_overdue_works_on_v3_without_capacity_column",
+        "test_reassign_overdue_inactive_current_courier_and_upgrade_rounds",
+        "test_order_history_and_unknown_order",
+        "test_end_to_end_four_rounds_lifecycle"
+      ]
+    },
+    {
+      "label": "create_rollback_removed",
+      "description": "create_order does not roll back on log failure",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_create_order_rollback_on_log_failure"
+      ]
+    },
+    {
+      "label": "zone_check_dropped",
+      "description": "assign() no longer enforces same zone at v2+",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_assign_zone_only_from_v2",
+        "test_assign_error_precedence",
+        "test_end_to_end_four_rounds_lifecycle"
+      ]
+    },
+    {
+      "label": "zone_check_at_v1_too",
+      "description": "assign() enforces same zone at v1 as well",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_assign_zone_only_from_v2"
+      ]
+    },
+    {
+      "label": "inactive_courier_allowed",
+      "description": "inactive courier can be assigned",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_assign_error_precedence"
+      ]
+    },
+    {
+      "label": "order_state_check_removed",
+      "description": "assign() ignores non-CREATED order state",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_assign_error_precedence"
+      ]
+    },
+    {
+      "label": "capacity_guard_dropped",
+      "description": "v4 courier capacity guard disabled",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_assign_error_precedence",
+        "test_capacity_guard_only_at_v4",
+        "test_capacity_counts_in_transit_and_frees_on_delivery"
+      ]
+    },
+    {
+      "label": "capacity_guard_inclusive",
+      "description": "capacity guard uses > instead of >=",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_assign_error_precedence",
+        "test_capacity_guard_only_at_v4",
+        "test_capacity_counts_in_transit_and_frees_on_delivery"
+      ]
+    },
+    {
+      "label": "capacity_guard_at_v3",
+      "description": "capacity guard also enabled at v3 (no capacity column)",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_capacity_guard_only_at_v4",
+        "test_reassign_overdue_works_on_v3_without_capacity_column"
+      ]
+    },
+    {
+      "label": "load_filter_assigned_only",
+      "description": "courier load ignores IN_TRANSIT orders",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_capacity_counts_in_transit_and_frees_on_delivery"
+      ]
+    },
+    {
+      "label": "assign_log_detail",
+      "description": "ASSIGN detail drops the courier= prefix",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_assign_state_and_log"
+      ]
+    },
+    {
+      "label": "assign_updated_at_wrong",
+      "description": "assign() keeps old updated_at",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_assign_state_and_log",
+        "test_reassign_overdue_none_available",
+        "test_mark_delivered_rollback_on_log_failure"
+      ]
+    },
+    {
+      "label": "assign_rollback_removed",
+      "description": "assign() does not roll back on log failure",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_assign_rollback_on_log_failure"
+      ]
+    },
+    {
+      "label": "late_boundary_inclusive",
+      "description": "now == sla_deadline treated as late",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_mark_delivered_late_boundary",
+        "test_end_to_end_four_rounds_lifecycle"
+      ]
+    },
+    {
+      "label": "v1_delivery_considered_late",
+      "description": "v1 (sla_deadline None) deliveries treated as late",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_mark_delivered_v1_always_on_time"
+      ]
+    },
+    {
+      "label": "late_detail_precision",
+      "description": "DELIVERED_LATE detail uses two decimals",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_mark_delivered_late_boundary"
+      ]
+    },
+    {
+      "label": "delivered_late_action_swapped",
+      "description": "late delivery logs DELIVERED instead of DELIVERED_LATE",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_v1_weight_limit_and_v2_legacy_backfill",
+        "test_mark_delivered_late_boundary",
+        "test_end_to_end_four_rounds_lifecycle"
+      ]
+    },
+    {
+      "label": "transit_delivery_rejected",
+      "description": "mark_delivered rejects IN_TRANSIT orders",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_capacity_counts_in_transit_and_frees_on_delivery"
+      ]
+    },
+    {
+      "label": "deliver_rollback_removed",
+      "description": "mark_delivered does not roll back on log failure",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_mark_delivered_rollback_on_log_failure"
+      ]
+    },
+    {
+      "label": "reassign_v3_guard_removed",
+      "description": "reassign_overdue allowed before schema v3",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_reassign_requires_v3"
+      ]
+    },
+    {
+      "label": "reassign_overdue_inclusive",
+      "description": "now == sla_deadline treated as overdue",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_reassign_overdue_equal_not_overdue"
+      ]
+    },
+    {
+      "label": "reassign_order_by_wrong",
+      "description": "overdue orders processed in wrong order",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_reassign_overdue_picks_least_loaded_and_tiebreak",
+        "test_reassign_overdue_capacity_skip",
+        "test_reassign_overdue_order_and_excludes_current"
+      ]
+    },
+    {
+      "label": "reassign_v3_selects_capacity",
+      "description": "v3 branch selects capacity column (missing at v3)",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_reassign_overdue_works_on_v3_without_capacity_column",
+        "test_reassign_overdue_inactive_current_courier_and_upgrade_rounds"
+      ]
+    },
+    {
+      "label": "reassign_candidate_inactive_allowed",
+      "description": "inactive courier accepted as reassign target",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_reassign_overdue_none_available"
+      ]
+    },
+    {
+      "label": "reassign_tiebreak_desc",
+      "description": "candidate tie-break picks the larger (load, courier_id)",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_reassign_overdue_picks_least_loaded_and_tiebreak",
+        "test_reassign_overdue_order_and_excludes_current",
+        "test_histories_preserve_order_across_multiple_reassigns"
+      ]
+    },
+    {
+      "label": "reassign_load_ignored",
+      "description": "candidate load always 0 (least-loaded ignored)",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_reassign_overdue_picks_least_loaded_and_tiebreak",
+        "test_reassign_overdue_capacity_skip",
+        "test_reassign_overdue_order_and_excludes_current"
+      ]
+    },
+    {
+      "label": "reassign_capacity_skip_dropped",
+      "description": "full candidates are not skipped at v4",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_reassign_overdue_capacity_skip"
+      ]
+    },
+    {
+      "label": "reassign_none_detail",
+      "description": "REASSIGN_NONE detail drops the current courier id",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_reassign_overdue_none_available"
+      ]
+    },
+    {
+      "label": "reassign_detail_format",
+      "description": "REASSIGN detail uses => instead of ->",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_reassign_overdue_picks_least_loaded_and_tiebreak"
+      ]
+    },
+    {
+      "label": "reassign_count_not_incremented",
+      "description": "reassign_count is not incremented",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_reassign_overdue_works_on_v3_without_capacity_column",
+        "test_reassign_overdue_picks_least_loaded_and_tiebreak",
+        "test_reassign_overdue_inactive_current_courier_and_upgrade_rounds",
+        "test_histories_preserve_order_across_multiple_reassigns",
+        "test_end_to_end_four_rounds_lifecycle"
+      ]
+    },
+    {
+      "label": "reassign_event_to_self",
+      "description": "reassign_events records to_courier = from_courier",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_reassign_overdue_works_on_v3_without_capacity_column",
+        "test_reassign_overdue_picks_least_loaded_and_tiebreak",
+        "test_reassign_overdue_capacity_skip",
+        "test_histories_preserve_order_across_multiple_reassigns"
+      ]
+    },
+    {
+      "label": "reassign_rollback_removed",
+      "description": "reassign_overdue batch is not rolled back on failure",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_reassign_overdue_batch_rollback"
+      ]
+    },
+    {
+      "label": "reassign_updated_at_wrong",
+      "description": "reassign_overdue keeps old updated_at",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_reassign_overdue_picks_least_loaded_and_tiebreak"
+      ]
+    },
+    {
+      "label": "order_history_desc",
+      "description": "order_history returns newest log first",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_v1_weight_limit_and_v2_legacy_backfill",
+        "test_assign_state_and_log",
+        "test_capacity_counts_in_transit_and_frees_on_delivery",
+        "test_mark_delivered_late_boundary",
+        "test_mark_delivered_v1_always_on_time",
+        "test_reassign_overdue_works_on_v3_without_capacity_column",
+        "test_reassign_overdue_picks_least_loaded_and_tiebreak",
+        "test_reassign_overdue_capacity_skip",
+        "test_reassign_overdue_none_available",
+        "test_reassign_overdue_batch_rollback",
+        "test_reassign_overdue_inactive_current_courier_and_upgrade_rounds",
+        "test_histories_preserve_order_across_multiple_reassigns"
+      ]
+    },
+    {
+      "label": "reassign_history_v3_guard_removed",
+      "description": "reassign_history allowed before schema v3",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_reassign_history_requires_v3"
+      ]
+    },
+    {
+      "label": "compat_flags_order_desc",
+      "description": "compat_report flags not ordered by flag ASC",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_migrate_stepwise_schema_columns_and_flags",
+        "test_compat_report_and_flag_order"
+      ]
+    },
+    {
+      "label": "compat_empty_orders_negative",
+      "description": "empty compat_report reports orders -1",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_schema_version_none_and_schema_not_ready"
+      ]
+    },
+    {
+      "label": "list_orders_order_dropped",
+      "description": "list_orders drops created_at tie-break",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_list_orders_order_filters_and_validation"
+      ]
+    },
+    {
+      "label": "list_couriers_order_desc",
+      "description": "list_couriers orders by courier_id DESC",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_list_couriers_order_filters_and_validation",
+        "test_end_to_end_four_rounds_lifecycle"
+      ]
+    },
+    {
+      "label": "list_dispatch_log_order_desc",
+      "description": "list_dispatch_log orders by id DESC",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_create_order_detail_and_float_weight",
+        "test_assign_state_and_log",
+        "test_mark_delivered_late_boundary",
+        "test_reassign_overdue_picks_least_loaded_and_tiebreak",
+        "test_reassign_overdue_none_available",
+        "test_dispatch_log_order_filter_and_shape"
+      ]
+    },
+    {
+      "label": "list_orders_status_unvalidated",
+      "description": "list_orders accepts unknown status values",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_list_orders_order_filters_and_validation"
+      ]
+    },
+    {
+      "label": "set_capacity_v3_allowed",
+      "description": "set_capacity allowed before schema v4",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_set_courier_active_and_set_capacity_validation"
+      ]
+    },
+    {
+      "label": "add_courier_capacity_unvalidated",
+      "description": "add_courier skips the 1..10 capacity range check",
+      "module": "app/logistics_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_courier_validation_and_capacity_bounds"
+      ]
+    }
+  ]
+}

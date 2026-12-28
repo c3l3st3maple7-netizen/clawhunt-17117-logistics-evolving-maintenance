@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "task_id": "17117",
+  "model_trial": {
+    "status": "completed",
+    "model": "claude (same-family clean-room trial, .trial-17117/)",
+    "run_at": "2026-12-28T09:20:00Z",
+    "duration_sec": 0.51,
+    "tokens_in": 4751,
+    "tokens_out": 5722,
+    "pytest": "60 passed in 0.27s",
+    "result": "passed",
+    "notes": "Clean-room implementation (621 lines, 22,888 chars) written from instruction.md + starter stub only; all 60 grading tests pass under HARBOR_GATE_RUN=1. Tokens estimated as ceil(chars/4); not a third-party blind test."
+  },
+  "anti_cheat": {
+    "status": "passed",
+    "auditor": "maple-api",
+    "audited_at": "2026-12-28T09:30:00Z",
+    "checks": [
+      {
+        "name": "hardcoded_answer_scan",
+        "method": "search 27 fixture literals from tests in solution/app/logistics_evolution.py; validate_structure.py re-checks every gate",
+        "result": "pass",
+        "evidence": "0 hits; fixtures are constructed inline in tests"
+      },
+      {
+        "name": "test_reading_probe",
+        "method": "AST import scan and string search on the reference module",
+        "result": "pass",
+        "evidence": "imports only dataclasses, math, sqlite3, typing; no tests reference or HARBOR_WORKDIR"
+      },
+      {
+        "name": "network_access_monitor",
+        "method": "autouse pytest fixture raises on socket.socket/socket.create_connection; AST scan for network modules",
+        "result": "pass",
+        "evidence": "60 tests pass with network blocked; no socket/urllib/http/requests/httpx imports"
+      },
+      {
+        "name": "reference_leak_check",
+        "method": "inspect starter stub; empty submission step must exit non-zero",
+        "result": "pass",
+        "evidence": "starter is a 192-byte NotImplementedError stub; empty submission 46 failed, 14 passed (exit 1)"
+      },
+      {
+        "name": "determinism_no_external_clock",
+        "method": "AST scan for time/datetime/random/secrets/uuid",
+        "result": "pass",
+        "evidence": "no clock or random imports; now/created_at are explicit arguments"
+      },
+      {
+        "name": "parameterized_sql_only",
+        "method": "AST scan for f-string passed to execute(); check '?' placeholders",
+        "result": "pass",
+        "evidence": "no f-string SQL; column/WHERE fragments are fixed literals joined with '+'; all runtime values bound with '?'"
+      },
+      {
+        "name": "input_guards_savepoint_and_ordering",
+        "method": "source scan for bool guard, math.isfinite, ROLLBACK TO SAVEPOINT, schema_migrations and five ORDER BY phrases",
+        "result": "pass",
+        "evidence": "all present; re-checked by validate_structure.py; covered by rollback and deterministic ordering tests"
+      }
+    ]
+  }
+}
